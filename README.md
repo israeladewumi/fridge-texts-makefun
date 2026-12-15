@@ -32,6 +32,17 @@ plus held-out checks for text voice, no-stock-line and specific
 detail); the cheese-conspiracy line won and was then revised to add
 the "u up?" text voice while keeping the explicit 3am anchor.
 
+Revision rationale: earlier drafts leaned on the fridge complaining
+(cold, light, door left open), which read as appliance gripes rather
+than texts. The winning revision flipped the fridge from accuser to
+accomplice — it knows exactly how many visits there have been, the
+cheese knows too, and both have agreed to lie about it. That mercy
+is what makes it needy instead of nagging: the fridge wants the
+owner back, so it covers for them. The final pass tightened the
+wording to "pretend this is your first visit tonight", because
+"first visit" carries the count without ever stating a number, and
+"tonight" quietly admits there will be more visits before morning.
+
 ## Run
 
 ```sh
@@ -41,8 +52,10 @@ cat /output/entry.txt
 
 `main.py` validates the entry before writing: UTF-8 encodable,
 1–160 characters, exactly one line, not only whitespace, no
-leading or trailing space. It creates `/output` if needed and
-writes the line with a trailing newline.
+leading or trailing space, no control or non-printable characters,
+and single spaces only, so the line always reads as a plain text
+message. It creates `/output` if needed and writes the line with a
+trailing newline.
 
 ## Bounty
 
